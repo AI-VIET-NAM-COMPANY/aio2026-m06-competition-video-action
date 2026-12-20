@@ -50,7 +50,9 @@ python train.py --data ./data --model convnext_t --out runs/convnext_t
 python predict.py --data_dir ./test --output predictions.txt --weights runs/convnext_t/model.pt
 ```
 
-Colab bị ngắt thì chạy lại **đúng lệnh train cũ** (cùng `--epochs`); chương trình train tiếp từ `last.pt`. Nên để `--out` trên Google Drive.
+Colab bị ngắt thì chạy lại notebook **từ ô đầu tiên**, giữ nguyên lệnh train; chương trình train tiếp từ `last.pt`. Vì vậy `--out` phải nằm trên Google Drive.
+
+Mỗi lần đổi cấu hình thì đổi thư mục `--out`. Giữ thư mục cũ thì chương trình không train lại, chỉ in điểm cũ.
 
 ## 5. Baseline
 Train trên `train` (3992 clip), 10 epoch, seed 59, chọn epoch tốt nhất theo `val`.
@@ -67,7 +69,7 @@ Thời gian trên Colab T4 sẽ lâu hơn (chưa đo).
 ## 6. Cách nộp bài
 Nộp **file dự đoán** `predictions.txt` ở trang cuộc thi trên LMS (mục Benchmark). Không nộp code.
 
-1. Tải bộ test `test_inputs.zip` (mục 2). Giải nén ra thư mục `test/`, mỗi clip là `test/<mã clip>/frame_XXX.jpg`.
+1. Tải bộ test `test_inputs.zip` (mục 2) rồi giải nén. File zip đã có sẵn thư mục `test/`, mỗi clip là `test/<mã clip>/frame_XXX.jpg`.
 2. Chạy mô hình trên bộ test:
    `python predict.py --data_dir ./test --output predictions.txt --weights <đường dẫn model.pt>`
 3. Nộp `predictions.txt`. Mỗi dòng là mã clip và tên lớp, cách nhau bởi dấu cách; đủ 2064 dòng, mỗi mã đúng một lần, tên lớp viết như trong `classes.json`:
